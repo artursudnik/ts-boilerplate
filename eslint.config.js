@@ -1,13 +1,13 @@
 const eslint = require('@eslint/js');
-const tsEslint = require('typescript-eslint');
 const prettier = require('eslint-config-prettier');
-const prettierPlugin = require('eslint-plugin-prettier');
 const importPlugin = require('eslint-plugin-import-x');
+const prettierPlugin = require('eslint-plugin-prettier');
 const globals = require('globals');
+const tsEslint = require('typescript-eslint');
 
 module.exports = [
   {
-    ignores: ['eslint.config.js', '.ncurc.js', 'dist/**/*'],
+    ignores: ['dist/**/*'],
   },
   eslint.configs.recommended,
   ...tsEslint.configs.recommended,
@@ -73,6 +73,19 @@ module.exports = [
           noUselessIndex: true,
         },
       ],
+    },
+  },
+  {
+    // Root-level CommonJS tool configs: not part of the TS project, so lint them without type information.
+    files: ['*.js'],
+    ...tsEslint.configs.disableTypeChecked,
+    languageOptions: {
+      ...tsEslint.configs.disableTypeChecked.languageOptions,
+      sourceType: 'commonjs',
+    },
+    rules: {
+      ...tsEslint.configs.disableTypeChecked.rules,
+      '@typescript-eslint/no-require-imports': 'off',
     },
   },
 ];
