@@ -1,11 +1,11 @@
-const eslint = require('@eslint/js');
-const prettier = require('eslint-config-prettier');
-const importPlugin = require('eslint-plugin-import-x');
-const prettierPlugin = require('eslint-plugin-prettier');
-const globals = require('globals');
-const tsEslint = require('typescript-eslint');
+import eslint from '@eslint/js';
+import prettier from 'eslint-config-prettier';
+import importPlugin from 'eslint-plugin-import-x';
+import prettierPlugin from 'eslint-plugin-prettier';
+import globals from 'globals';
+import tsEslint from 'typescript-eslint';
 
-module.exports = [
+export default [
   {
     ignores: ['dist/**/*'],
   },
@@ -22,7 +22,7 @@ module.exports = [
       parser: tsEslint.parser,
       parserOptions: {
         project: './tsconfig.json',
-        tsconfigRootDir: __dirname,
+        tsconfigRootDir: import.meta.dirname,
         sourceType: 'module',
       },
       globals: {
@@ -63,29 +63,23 @@ module.exports = [
       ],
       'import/newline-after-import': 'error',
       'import/first': 'error',
+      'import/extensions': ['error', 'ignorePackages'],
       'import/no-absolute-path': 'error',
       'import/no-default-export': 'error',
       'import/no-deprecated': 'error',
       'import/no-empty-named-blocks': 'error',
-      'import/no-useless-path-segments': [
-        'error',
-        {
-          noUselessIndex: true,
-        },
-      ],
+      // `noUselessIndex` is intentionally off: ESM cannot import a directory, so `./lib/index.js` is required.
+      'import/no-useless-path-segments': 'error',
     },
   },
   {
-    // Root-level CommonJS tool configs: not part of the TS project, so lint them without type information.
-    files: ['*.js'],
+    // Tool configs and scripts: not part of the TS project, so lint them without type information.
+    files: ['*.js', 'scripts/**/*.js'],
     ...tsEslint.configs.disableTypeChecked,
-    languageOptions: {
-      ...tsEslint.configs.disableTypeChecked.languageOptions,
-      sourceType: 'commonjs',
-    },
     rules: {
       ...tsEslint.configs.disableTypeChecked.rules,
-      '@typescript-eslint/no-require-imports': 'off',
+      // Tools such as eslint, jest and lint-staged require a default export from their config files.
+      'import/no-default-export': 'off',
     },
   },
 ];

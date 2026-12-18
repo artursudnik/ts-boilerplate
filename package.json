@@ -5,17 +5,18 @@
   "keywords": [],
   "license": "ISC",
   "author": "",
+  "type": "module",
   "scripts": {
     "build": "rimraf dist && tsc --project tsconfig.build.json",
     "check-types": "tsc --noEmit",
-    "generate-barrels": "barrelsby --config barrelsby.config.json",
+    "generate-barrels": "barrelsby --config barrelsby.config.json && node scripts/add-barrel-extensions.js",
     "lint": "eslint_d \"**/*.ts\"",
     "lint:ci": "eslint \"**/*.ts\"",
     "prepare": "husky",
     "prettier:check": "prettier -c .",
     "prettier:write": "prettier -w .",
     "start:dev": "pnpm tsx watch --clear-screen=false --include src src/index.ts",
-    "test": "jest"
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest"
   },
   "commitlint": {
     "extends": [

@@ -1,3 +1,3 @@
-import { fooBar } from './lib';
+import { fooBar } from './lib/index.js';
 
 console.log(fooBar());

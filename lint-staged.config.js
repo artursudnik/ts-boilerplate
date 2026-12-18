@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   '*.{md,json,yaml,yml}': [`prettier -w`],
   '*.{js,ts}': [`prettier -w`, 'eslint_d --fix'],
 };

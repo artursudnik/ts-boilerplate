@@ -1,5 +1,5 @@
 /** @type {import('npm-check-updates').RcOptions} */
-module.exports = {
+export default {
   interactive: true,
   dep: ['prod', 'dev', 'optional', 'devEngines', 'packageManager'],
   target: 'minor',
